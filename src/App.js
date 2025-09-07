@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import ArticleComp from "./components/ArticleComp";
+import SearchHeader from "./components/SearchHeader";
+import useRequest from "./hooks/Request";
+import { useSelector } from "react-redux";
 
 function App() {
+  const dateFrom = useSelector((state) => state.inputSearch.dateFrom);
+  const keyword = useSelector((state) => state.inputSearch.keyword);
+
+  const { data, isLoading, error, url } = useRequest({
+    dateFrom: dateFrom,
+    keyword: keyword,
+  });
+
+  console.log("url", url);
+  console.log("data", data);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <SearchHeader />
+      {isLoading && <p>검색 중입니다...</p>}
+      {error !== null && <p>에러 발생 {error}</p>}
+      {data.map((item, idx) => (
+        <ArticleComp key={idx} article={item} />
+      ))}
     </div>
   );
 }
 
 export default App;
+

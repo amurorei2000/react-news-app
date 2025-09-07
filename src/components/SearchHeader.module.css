@@ -1,0 +1,13 @@
+.Header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 5rem;
+}
+
+.Header input {
+  margin-left: 2rem;
+  font-size: 1.4rem;
+}
+
